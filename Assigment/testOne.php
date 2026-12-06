@@ -201,6 +201,14 @@ for($i =9;$i <=50;$i++){
 }
 
 
+function test(){
+    static $number = 0;
+    $number++;
+    echo $number;
+}
+
+test();
+
 
 
 ?>

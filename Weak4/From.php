@@ -8,7 +8,7 @@
 </head>
 <body>
 
-<form method="post">
+<form method="post" multiple>
     <label for="">Enter Full Name</label> 
     <input type="text" name = "name" placeholder="Enter your name"> 
     <label for="">Enter Password</label> 
@@ -20,10 +20,16 @@
     <input class="eng" type="checkbox" name="faculties[]" value="engineering"> Engineering
      <input class="eng" type="checkbox" name="faculties[]" value="medicine"> medicine
      <input class="eng" type="checkbox" name="faculties[]" value="computer science"> computer science
+     <label for="">Choose your city</label> 
+     <select name="pop[]" id="">
+        <option value="Mogdhishu">Mogdhishu</option>
+        <option value="hargeysa">hargeysa</option>
+        <option value="kismaayo">kismaayo</option>
+     </select>
     <label for="">Enter Your Message</label> 
     <textarea placeholder="Enter your message" cols="30" rows="6" name="message"></textarea>
     <div class="buttons">
-        <button type="rest" class="rest_button" >Rest From</button>
+        <button type="reset" class="rest_button" >Rest From</button>
         <button type="submit" class="register_button">Register</button>
     </div>
 </form>
@@ -47,10 +53,21 @@ if(!Empty($_POST['faculties'])){
     foreach($_POST['faculties'] as $faculty){
         echo "faculty is : $faculty"."<br>";
     }
+
 }
 
-// echo "faculties is".$_POST["faculties"] ."<br>";
+if(!Empty($_POST['pop'])){
+    foreach($_POST['pop'] as $r){
+        echo $r;
+    }
+}
+else {
+    echo "city is required";
+}
 
+phpinfo();
+
+// echo "faculties is".$_POST["faculties"] ."<br>";
 
 ?>
     

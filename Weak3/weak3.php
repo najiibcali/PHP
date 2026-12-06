@@ -6,6 +6,7 @@
     <title>Document</title>
 </head>
 <body>
+    <h1>welcome weak 3</h1>
     
 <table>
     <thead>
@@ -92,6 +93,33 @@ function add($x,$y){
 }
 
 add(10,20);
+
+
+//substraction 
+function sub(&$x,&$y){
+    echo $x - $y;
+}
+
+//passing by  refernce
+$a=20;
+$b=11;
+
+// sub(a,b);
+
+//local variable 
+function mutiple(){
+    $x = 10;
+    $y = 5;
+    echo $x * $y;
+}
+
+mutiple();
+
+
+
+
+
+
 ?>
 </body>
 </html>

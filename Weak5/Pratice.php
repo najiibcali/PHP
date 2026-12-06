@@ -31,6 +31,9 @@
 
     <label for="">Choose file</label>
     <input type="file" name="stdimage" id="">
+    <input type="text" name="username">
+    <label for="">Rename the file</label>
+    <input type="text" name="fullname">
 
     <div class="buttons">
         <button type="rest" class="rest_btn">Rest</button>
@@ -73,20 +76,41 @@
     echo "image name is :" . $_FILES["stdimage"]["name"];
     echo "</hr>";
     echo "image size is :" . $_FILES["stdimage"]["size"];
+
+
+    $EXT =explode(".",$_FILES["stdimage"]["name"]);
+    $EXTs =explode(".",$_FILES["stdimage"]["name"]);
+    $EXTs = strtolower(end($EXTs));
+    $EXT = end($EXT);
+    $extension = array("png","bdf");
+
+    $temp = $_FILES["stdimage"]["tmp_name"];
+    $distanition = "C:\Users\hp\Desktop\PHP\Image". $_POST["fullname"].".".$EXT;
+
+  if(file_exists($distanition)){
+    echo "sorry the folder is not exist";
   }
+  else {
+     if(!in_array($EXTs,$extension)){
+       echo "not allowed extension";
+     }
+     else {
+    if(!$_FILES['stdimage']['size']. 10*1024 *1024){
+      if(move_uploaded_file($temp,$distanition)){
+      echo "succesfull upload";
+      }
+     else{
+      echo "file is required";
+     }
+     }
   else{
-    echo "file is required";
+    echo "sorry file is too big";
+  }
+  }
+  }
   }
 
   //move file to distintion
-  $temp = $_FILES["stdimage"]["tmp_name"];
-  $distanition = "C:\Users\hp\Desktop\PHP\Image". $_FILES["stdimage"]["name"];
-  if(move_uploaded_file($temp,$distanition)){
-    echo "succesfull upload";
-  }
-  else{
-    echo "filed to upload";
-  }
 
 ?>
 </body>

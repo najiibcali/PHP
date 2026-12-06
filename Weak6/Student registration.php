@@ -124,7 +124,80 @@
 
     <?php 
     
-   
+    if (empty($_POST['name'])) {
+        echo "<p class='text-red-600 text-center font-bold'>Name is required</p>";
+    }
+    elseif (empty($_POST['pob'])) {
+        echo "<p class='text-red-600 text-center font-bold'>Place of Birth is required</p>";
+    }
+
+    elseif (empty($_POST['dob'])) {
+        echo "<p class='text-red-600 text-center font-bold'>Date of Birth is required</p>";
+    }
+
+    elseif (empty($_POST['address'])) {
+        echo "<p class='text-red-600 text-center font-bold'>Address is required</p>";
+    }
+
+    elseif (empty($_POST['gender'])) {
+        echo "<p class='text-red-600 text-center font-bold'>Gender is required</p>";
+    }
+
+    elseif (empty($_POST['telephone'])) {
+        echo "<p class='text-red-600 text-center font-bold'>Telephone is required</p>";
+    }
+
+    elseif (empty($_POST['email'])) {
+        echo "<p class='text-red-600 text-center font-bold'>Email is required</p>";
+    }
+
+    elseif (empty($_FILES['image']['name'])) {
+        $EXTs =explode(".",$_FILES["image"]["name"]);
+        $EXTs = strtolower(end($EXTs));
+        $extension = array("png","bdf");
+        if(!in_array($EXTs,$extension)){
+        echo "not allowed extension";
+        }
+        else {
+            echo "<p class='text-red-600 text-center font-bold'>Student Image is required</p>";
+        }
+    }
+
+    elseif (empty($_POST['parent_name'])) {
+        echo "<p class='text-red-600 text-center font-bold'>Parent Name is required</p>";
+    }
+
+    elseif (empty($_POST['parent_phone'])) {
+        echo "<p class='text-red-600 text-center font-bold'>Parent Telephone is required</p>";
+    }
+
+    elseif (empty($_POST['relationship'])) {
+        echo "<p class='text-red-600 text-center font-bold'>Relationship is required</p>";
+    }
+
+    elseif (empty($_POST['student_id'])) {
+        echo "<p class='text-red-600 text-center font-bold'>Student ID is required</p>";
+    }
+
+    elseif (empty($_POST['faculty'])) {
+        echo "<p class='text-red-600 text-center font-bold'>Faculty is required</p>";
+    }
+
+    elseif (empty($_POST['department'])) {
+        echo "<p class='text-red-600 text-center font-bold'>Department is required</p>";
+    }
+
+    elseif (empty($_POST['class'])) {
+        echo "<p class='text-red-600 text-center font-bold'>Class is required</p>";
+    }
+
+    elseif (empty($_POST['reg_date'])) {
+        echo "<p class='text-red-600 text-center font-bold'>Registration Date is required</p>";
+    }
+
+    else {
+        echo "<p class='text-green-600 text-center font-bold'>All fields are completed successfully!</p>";
+    }
     ?>
 
 </body>

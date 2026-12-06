@@ -26,6 +26,17 @@ Define("Days_of_Weak",7);
 echo strlen($Fullname);
 echo str_word_count($Fullname);
 
+
+
+$info = array(
+    array("ahmed",1999,"hodan","single"),
+    array("hassan",1999,"hodan","single"),
+    array("ali",1999,"hodan","single"),
+);
+
+
+'<h1>hello</h1>'
+
 ?>
     
 </body>

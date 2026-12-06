@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-gray-100">
+    <div class="bg-white mx-auto mx-w-md rounded-lg shadow-lg mt-10 w-62">
+        <form class="p-4 flex flex-col gap-2" action="" method="post">
+        <label for="">Enter your name</label>
+        <input id="studentName" class="box-border w-full p-3 border border-gray-300
+            rounded-lg  focus:border-blue-500 focus:outline-none" type="text" name="" id="name">
+        <button class="self-center bg-green-500 text-xl rounded w-34 text-white
+             mt-2 hover:bg-green-300" id="register-btn">register</button>
+    </form>
+    </div>
+
+    <p id="result"></p>
+
+    <script>
+        const studentName = document.getElementById("studentName");
+        const registerbtn = document.getElementById("register-btn")
+        const result = document.getElementById("result")
+
+        registerbtn.addEventListener("click", function(){
+            const name = studentName.value;
+            result.textContent = name;
+        })
+    </script>
+</body>
+</html>

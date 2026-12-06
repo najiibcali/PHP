@@ -74,7 +74,7 @@ if (!empty($_FILES['image']['name'])) {
     $_FILES['image']['tmp_name'],
     'uploads/' . $image))
      {
-        echo "suceesfull";
+        echo "Move folder suceesfull";
      } 
      else {
     echo "file upload failed.<hr>";

@@ -20,9 +20,7 @@ function calculateTransactionFee($balance){
     }
 }
 
-function calculateInterest($balance){
-    $AccountType = $_POST['Account_Type'];
-    $Account_Duration = $_POST['Account_Duration'];
+function calculateInterest($balance,$AccountType,$Account_Duration){ 
     $Interest = $balance * 5 * $Account_Duration;
     return $Interest;
 }
@@ -31,8 +29,7 @@ function calculateTotalCharges(){
     $Total_Charges = calculateTransactionFee();
 }
 
-function calculateFinalBalance($Deposit,$Total_Charges){
-    $Opening_Balance =  $_POST['Opening_Balance'];
+function calculateFinalBalance($Deposit,$Total_Charges,$Opening_Balance){
     $FinalBalance = $Opening_Balance + $Deposit - $Total_Charges;
     return $FinalBalance;
 }

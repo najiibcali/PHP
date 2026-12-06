@@ -19,6 +19,10 @@ th{
 
 <?php
 
+    
+
+  
+
 $numbers = array(5, -7, 12, 10, -7, 11, -6, 12, 1, -7, 2, 9);
 
 //print all numbers of array
@@ -171,6 +175,8 @@ $class = array("CA221","CA223","CA221");
                     <td>{$colors[$j][2]}</td>
             </tr>";
         }
+
+        include "weak3.php"
 
 
        

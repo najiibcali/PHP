@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1>Student Form</h1>
+
+    <form action="" method="post" id="StudentForm">
+        <label for="">Name</label>
+        <input type="text" id="studentName">
+        <label for="">Id</label>
+        <input type="text" id="studentId">
+        <label for="">Age</label>
+        <input type="number" id="studentAge">
+        <button type="submit" id="save"></button>
+    </form>
+
+    <h1>Student Table</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Id</th>
+                <th>Age</th>
+            </tr>
+        </thead>
+        <tbody id="StudentTable">
+
+        </tbody>
+    </table>
+
+    <script>
+        const form = document.getElementById("StudentForm");
+        const StudentName = document.getElementById("studentName");
+        const StudentId = document.getElementById("studentId");
+        const StudentAge = document.getElementById("studentAge");
+        const StudentTable  = document.getElementById("StudentTable");
+
+        form.addEventListener("submit",function(Event){
+            Event.preventDefault();
+
+            const name = StudentName.value;
+            const id  = StudentId.value;
+            const age = StudentAge.value;
+
+            const row = document.createElement("tr");
+
+            const nameCell = document.createElement("td");
+            const idCell = document.createElement("td");
+            const ageCell = document.createElement("td");
+
+            nameCell.textContent = name;
+            idCell.textContent = id;
+            ageCell.textContent=age;
+
+            row.append(nameCell);
+            row.append(idCell);
+            row.append(ageCell);
+
+            StudentTable.append(row)
+
+            form.reset();
+            
+
+        })
+    </script>
+</body>
+</html>
