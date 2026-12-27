@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Student Registration System</h1>
+
+    <div class="container">
+
+        <form action="crud.php" method="post">
+
+            <label>Student ID</label>
+            <input type="number" name="id" placeholder="Enter student ID">
+
+            <label>Full Name</label>
+            <input type="text" name="fullname" placeholder="Enter full name">
+
+            <label>Password</label>
+            <input type="password" name="Password" placeholder="Enter password">
+
+            <label>Phone Number</label>
+            <input type="text" name="phone" placeholder="Enter phone number">
+
+            <div class="buttons">
+
+                <button type="submit"
+                        name="action"
+                        value="createstd">
+                    Insert
+                </button>
+
+                <button type="submit"
+                        name="action"
+                        value="updatestd">
+                    Update
+                </button>
+
+                <button type="submit"
+                        name="action"
+                        value="deleteone"
+                        formnovalidate>
+                    Delete
+                </button>
+
+                <button type="submit"
+                        name="action"
+                        value="readone"
+                        formnovalidate>
+                    Find by ID
+                </button>
+
+                <button type="submit"
+                        name="action"
+                        value="readname"
+                        formnovalidate>
+                    Find by Name
+                </button>
+
+                <button type="submit"
+                        name="action"
+                        value="readall"
+                        formnovalidate>
+                    Read All
+                </button>
+
+            </div>
+
+        </form>
+
+        <h2>Students</h2>
+
+        <iframe src="table.php" title="Students table"></iframe>
+
+    </div>
+
+</body>
+
+</html>
